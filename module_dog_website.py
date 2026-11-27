@@ -13,7 +13,6 @@ class module_dog_website(GDO_Module):
             'blackjack',
             'bootstrap5',
             'bridge',
-            'chatgpt4o',
             'contact',
             'discord',
             'irc',
