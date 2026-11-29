@@ -1,0 +1,11 @@
+.dog-impressum-details {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.dog-impressum-details img {
+    max-width: 100%;
+    height: auto;
+}
