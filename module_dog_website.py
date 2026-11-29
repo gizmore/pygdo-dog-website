@@ -9,6 +9,9 @@ class module_dog_website(GDO_Module):
     def gdo_is_site_module(self) -> bool:
         return True
 
+    def gdo_sitemap_entries(self) -> tuple[tuple[str, str], ...]:
+        return (('/dog_website.impressum.html', 'Imprint'),)
+
     def gdo_load_scripts(self, page):
         self.add_css('css/impressum.css')
 
