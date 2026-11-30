@@ -18,13 +18,21 @@ class ShopSeedTest(IsolatedAsyncioTestCase):
             'phpgdo7': 'Core, Date, Form, Language, UI, User',
         }
         for slug, modules in expected.items():
-            self.assertTrue(products[slug]['en'][1].endswith('Core Modules: ' + modules))
-            self.assertTrue(products[slug]['de'][1].endswith('Core-Module: ' + modules))
+            self.assertIn('Core Modules: ' + modules, products[slug]['en'][1].splitlines())
+            self.assertIn('Core-Module: ' + modules, products[slug]['de'][1].splitlines())
         self.assertNotIn('Core Modules:', products['miraconnect']['en'][1])
+
+    def test_github_repositories_are_in_both_locales(self):
+        expected = {'pygdo-8-0-3-core': 'gizmore/pygdo', 'miraconnect': 'ChicoShi/mira-connect',
+                    'phpgdo7': 'gizmore/phpgdo'}
+        for slug, _, _, _, texts in PRODUCTS:
+            for iso in ('de', 'en'):
+                self.assertIn(f'GitHub: https://github.com/{expected[slug]}', texts[iso][1].splitlines())
 
     async def test_seed_runs_only_on_mogwai(self):
         for domain, expected in [('mogwai.mira-gpt.org', 1), ('other.test', 0)]:
             with (patch.object(Application, 'config', return_value=domain),
+                  patch('gdo.dog_website.module_dog_website.get_module', return_value=None),
                   patch('gdo.dog_website.InstallShop.seed_shop') as seed):
                 await module_dog_website().gdo_install()
                 self.assertEqual(expected, seed.call_count)
