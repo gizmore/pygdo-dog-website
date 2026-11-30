@@ -47,7 +47,9 @@ class BuyModulesTest(TestCase):
         self.assertIn('aria-label="video" disabled', output)
         self.assertIn('2.50 EUR', output)
         self.assertIn('mira-gpt', output)
-        self.assertIn('https://github.com/mira-gpt/pygdo-video', output)
+        repo_url = 'https://github.com/mira-gpt/pygdo-video'
+        self.assertIn(f'<td><a href="{repo_url}">pygdo-video</a></td>', output)
+        self.assertIn(f'<dd><a href="{repo_url}">{repo_url}</a></dd>', output)
         self.assertIn('--- n/a ---', output)
         self.assertIn('data-repo-popup="dog-repo-7"', output)
         self.assertIn('<dialog id="dog-repo-7"', output)

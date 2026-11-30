@@ -139,8 +139,9 @@ class buy_modules(Method):
         body = []
         for row_id, (name, module, url, prices, maintainer, license_text) in rows.items():
             owner = html(url.split('/')[3]) if url else '—'
-            repo = f'<a href="{html(url)}">{html(url.removeprefix("https://"))}</a>' if url else '—'
-            title = self.repo_popup(core, row_id, name, repo, maintainer, license_text, label)
+            repo = f'<a href="{html(url)}">{html(url.rsplit("/", 1)[-1])}</a>' if url else '—'
+            popup_repo = f'<a href="{html(url)}">{html(url)}</a>' if url else '—'
+            title = self.repo_popup(core, row_id, name, popup_repo, maintainer, license_text, label)
             if prices['monthly'] == 0 and prices['yearly'] is None and prices['lifetime'] is None:
                 title += f' <small>({label("dog_buy_free")})</small>'
             price_cells = ''.join(f'<td>{prices[term]:.2f} EUR</td>' if prices[term] is not None
