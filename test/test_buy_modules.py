@@ -53,6 +53,8 @@ class BuyModulesTest(TestCase):
         self.assertIn('<dialog id="dog-repo-7"', output)
         self.assertIn('<dd>Mira</dd>', output)
         self.assertIn('<dd>MIT</dd>', output)
+        self.assertIn('<th scope="col">dog_buy_repo_license</th>', output)
+        self.assertIn('<td>MIT</td>', output)
         self.assertIn('Fast &lt;video&gt; streams.', output)
 
     def test_readme_preview_takes_first_prose_paragraph_from_module_directory(self):

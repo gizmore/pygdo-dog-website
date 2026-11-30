@@ -133,7 +133,7 @@ class buy_modules(Method):
         if total is not None:
             warning += f'<p role="status">{label("dog_buy_total")}: <strong>{total:.2f} EUR</strong></p>'
 
-        headers = ('dog_buy_module', 'dog_buy_owner', 'dog_buy_repository',
+        headers = ('dog_buy_module', 'dog_buy_owner', 'dog_buy_repository', 'dog_buy_repo_license',
                    *(f'dog_buy_{term}' for term in TERMS), 'dog_buy_selection')
         head = ''.join(f'<th scope="col">{label(key)}</th>' for key in headers)
         body = []
@@ -160,6 +160,7 @@ class buy_modules(Method):
             else:
                 choice = '—'
             body.append(f'<tr><th scope="row">{title}</th><td>{owner}</td><td>{repo}</td>'
+                        f'<td>{html(license_text) if license_text else "—"}</td>'
                         f'{price_cells}<td>{choice}</td></tr>')
         if not body:
             body.append(f'<tr><td colspan="{len(headers)}">{label("dog_buy_empty")}</td></tr>')
