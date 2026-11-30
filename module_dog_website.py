@@ -1,5 +1,6 @@
 from gdo.base.Application import Application
 from gdo.base.GDO_Module import GDO_Module
+from gdo.base.Util import get_module
 from gdo.ui.GDT_Link import GDT_Link
 
 
@@ -27,6 +28,8 @@ class module_dog_website(GDO_Module):
                                       .text('mt_dog_website_buy_modules'))
 
     async def gdo_install(self):
+        if (video := get_module('video')) and video.is_enabled():
+            await video.save_config_val('video_show_ws_chat', '1')
         if Application.config('core.domain') == 'mogwai.mira-gpt.org':
             from gdo.dog_website.InstallShop import seed_shop
             seed_shop()
