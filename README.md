@@ -1,8 +1,8 @@
 # pygdo-dog-website
 The PyGDO Dog Chatbot website. A pygdo module.
 
-The footer links to `/dog_website.impressum.html`. The ITMB logo appears
-only next to the contact details on that page. Review `tpl/impressum.html`
+The footer links to `/dog_website.impressum.html`. The original and current ITMB
+logos appear next to the contact details on that page. Review `tpl/impressum.html`
 before publishing.
 
 On `mogwai.mira-gpt.org`, the install hook seeds PyGDO Core, MiraConnect and

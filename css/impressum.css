@@ -5,7 +5,14 @@
     gap: 1.25rem;
 }
 
-.dog-impressum-details img {
+.dog-impressum-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.dog-impressum-logos img {
     max-width: 100%;
     height: auto;
 }

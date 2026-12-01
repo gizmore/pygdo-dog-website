@@ -13,19 +13,24 @@ class DogImpressumTest(TestCase):
     def test_footer_has_only_the_dog_imprint_link(self):
         module = module_dog_website()
         page = MagicMock()
-        with patch.object(module, 'href', return_value='/dog_website.impressum.html'):
+        with patch.object(Application, 'get_mode', return_value=Mode.render_cli), \
+             patch.object(module, 'href', return_value='/dog_website.impressum.html'):
             module.gdo_init_sidebar(page)
         page._bottom_bar.add_field.assert_called_once()
         self.assertEqual('/dog_website.impressum.html', page._bottom_bar.add_field.call_args.args[0]._href)
 
-    def test_logo_renders_before_address_in_imprint_body(self):
+    def test_both_logos_render_before_address_in_imprint_body(self):
         root = Path(__file__).resolve().parents[1]
-        logo_url = '/gdo/dog_website/img/itmb-logo.jpg'
-        self.assertTrue((root / 'img' / 'itmb-logo.jpg').is_file())
+        logo_paths = ('img/itmb-logo.jpg', 'img/itmb-logo-current.png')
+        module = MagicMock(www_path=lambda path: f'/gdo/dog_website/{path}')
+        for path in logo_paths:
+            self.assertTrue((root / path).is_file())
         with patch.object(Application, 'get_mode', return_value=Mode.render_cli), \
-             patch.object(impressum, 'gdo_module', return_value=MagicMock(www_path=MagicMock(return_value=logo_url))):
+             patch.object(impressum, 'gdo_module', return_value=module):
             result = impressum().gdo_execute()
         self.assertEqual('dog_website', result._t_module)
         markup = Templite(str(root / 'tpl' / result._t_file), caching=False).render(**result._t_vals)
-        self.assertEqual(1, markup.count('<img'))
-        self.assertLess(markup.index(logo_url), markup.index('<address>'))
+        self.assertEqual(2, markup.count('<img'))
+        original, current = (markup.index(module.www_path(path)) for path in logo_paths)
+        self.assertLess(original, current)
+        self.assertLess(current, markup.index('<address>'))
