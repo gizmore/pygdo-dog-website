@@ -72,6 +72,37 @@ PRODUCTS = (
             f'\n\nGitHub: {PHPGDO_GITHUB}',
         ),
     }),
+    ('fuenf-kartons', 'Fünf Kartons und eine Maus', '4.95', 'de', {
+        'de': ('Eine Maus. Fünf verdächtige Verpackungen.',
+               'Ein kleines Suchspiel für den Linux-Desktop mit X11. Wähle einen Karton '
+               'per Maus oder mit den Tasten 1–5, dann klickst du selbst. '
+               'Zum Nachspielen am Tisch: fünf nummerierte Faltbögen auf A4. '
+               'Digitales Spiel; kein physischer Versand.'),
+        'en': ('One mouse. Five suspicious boxes.',
+               'A hide-and-seek game for the Linux desktop with X11. Pick a box '
+               'with the mouse or keys 1–5, then click it yourself. For the tabletop '
+               'version, fold the five numbered A4 sheets. Digital game; no shipping.'),
+    }),
+    ('kevin-mitblick', 'Kevin Mitblick', '4.95', 'de', {
+        'de': ('Ein Satz, noch nicht zu Ende. Zwei Blicke auf dieselbe Zeile.',
+               'Du lässt den Cursor mitten im Gedanken blinken. Drei Absätze weiter oben steht das Wort, '
+               'nach dem du suchst. Du scrollst zurück: „Mira, schau mal hier.“ '
+               'Mit Mitblick hat dieses kleine „hier“ für dich und die KI denselben Ort. '
+               'Mira kann den sichtbaren Text im freigegebenen Tab lesen, noch bevor du speicherst. '
+               'Wie der Satz endet, ist deine Sache.\n\n'
+               'Für PyCharm 2026.3 unter Linux. Digitales Produkt ohne Versand. '
+               'Quakwork Yellow mit Faltbogen: Origami 2 – The Successor. '
+               'Serviervorschlag: bei Kerzenschein. Der Wein ist optional.'),
+        'en': ('One unfinished sentence. Two pairs of eyes on the same line.',
+               'The cursor blinks halfway through a thought. Three paragraphs up is the word '
+               'you were looking for. You scroll back. “Mira, look here.” '
+               'With Mitblick, that little word “here” means the same place to you and the AI. '
+               'Mira can read the passage in the tab you share, even before you save. '
+               'How the sentence ends is up to you.\n\n'
+               'For PyCharm 2026.3 on Linux. Digital product; no physical shipment. '
+               'Quakwork Yellow fold-up carton: Origami 2 – The Successor. '
+               'Serving suggestion: by candlelight. Wine optional.'),
+    }),
 )
 
 
@@ -86,9 +117,11 @@ def seed_product_texts(item, name, source, texts):
         item.set_translation('product_long_description', iso, long)
 
 
-def seed_shop():
+def seed_shop(only_slug=None):
     shop = module_shop.instance()
     for slug, name, price, source, texts in PRODUCTS:
+        if only_slug is not None and slug != only_slug:
+            continue
         short, long = texts[source]
         item = GDO_ShopProduct.table().get_by_vals({'product_slug': slug})
         if not item:

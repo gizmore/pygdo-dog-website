@@ -26,6 +26,8 @@ class ShopSeedTest(IsolatedAsyncioTestCase):
         expected = {'pygdo-8-0-3-core': 'gizmore/pygdo', 'miraconnect': 'ChicoShi/mira-connect',
                     'phpgdo7': 'gizmore/phpgdo'}
         for slug, _, _, _, texts in PRODUCTS:
+            if slug in ('kevin-mitblick', 'fuenf-kartons'):
+                continue  # Local project, no published GitHub URL.
             for iso in ('de', 'en'):
                 self.assertIn(f'GitHub: https://github.com/{expected[slug]}', texts[iso][1].splitlines())
 
@@ -37,7 +39,7 @@ class ShopSeedTest(IsolatedAsyncioTestCase):
                 await module_dog_website().gdo_install()
                 self.assertEqual(expected, seed.call_count)
 
-    def test_fresh_shop_seeds_three_bilingual_products(self):
+    def test_fresh_shop_seeds_five_bilingual_products(self):
         created = {}
 
         def create_item(values):
@@ -54,7 +56,8 @@ class ShopSeedTest(IsolatedAsyncioTestCase):
             slugs.return_value.get_by_vals.return_value = None
             seed_shop()
 
-        self.assertEqual({'pygdo-8-0-3-core': '299.99', 'miraconnect': '14.49', 'phpgdo7': '600.00'},
+        self.assertEqual({'pygdo-8-0-3-core': '299.99', 'miraconnect': '14.49', 'phpgdo7': '600.00',
+                          'kevin-mitblick': '4.95', 'fuenf-kartons': '4.95'},
                          {slug: values['product_price'] for slug, (values, _) in created.items()})
         for slug, (values, item) in created.items():
             with self.subTest(slug=slug):
@@ -79,8 +82,8 @@ class ShopSeedTest(IsolatedAsyncioTestCase):
               patch.object(GDO_ShopProduct, 'table') as products,
               patch.object(GDO_ShopSlug, 'table') as slugs,
               patch.object(SlugService, 'create') as create):
-            products.return_value.get_by_vals.side_effect = [existing, None, None]
-            slugs.return_value.get_by_vals.side_effect = [None, object()]
+            products.return_value.get_by_vals.side_effect = [existing] + [None] * (len(PRODUCTS) - 1)
+            slugs.return_value.get_by_vals.side_effect = [None] + [object() for _ in PRODUCTS[2:]]
             seed_shop()
         new = create.call_args.args[0]
         create.assert_called_once()
