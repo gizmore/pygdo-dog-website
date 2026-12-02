@@ -1,6 +1,7 @@
 from gdo.base.Application import Application
 from gdo.base.GDO_Module import GDO_Module
 from gdo.base.Util import get_module
+from gdo.core.connector.Web import Web
 from gdo.ui.GDT_Link import GDT_Link
 
 
@@ -33,6 +34,11 @@ class module_dog_website(GDO_Module):
         if Application.config('core.domain') == 'mogwai.mira-gpt.org':
             from gdo.dog_website.InstallShop import seed_shop
             seed_shop()
+            if (diary := get_module('diary')) and diary.is_enabled():
+                if web := Web.get_server():
+                    for name in ('gizmore', 'Mira'):
+                        if owner := web.get_user_by_name(name):
+                            owner.save_setting('diary_sidebar_user', '1')
 
     def gdo_dependencies(self) -> list:
         return [
