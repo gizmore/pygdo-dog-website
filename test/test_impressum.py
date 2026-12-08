@@ -29,8 +29,10 @@ class DogImpressumTest(TestCase):
              patch.object(impressum, 'gdo_module', return_value=module):
             result = impressum().gdo_execute()
         self.assertEqual('dog_website', result._t_module)
-        markup = Templite(str(root / 'tpl' / result._t_file), caching=False).render(**result._t_vals)
+        with patch.object(Application, 'PATH', str(root.parents[1]), create=True):
+            markup = Templite(str(root / 'tpl' / result._t_file), caching=False).render(**result._t_vals)
         self.assertEqual(2, markup.count('<img'))
         original, current = (markup.index(module.www_path(path)) for path in logo_paths)
         self.assertLess(original, current)
         self.assertLess(current, markup.index('<address>'))
+        self.assertLess(markup.index('</address>'), markup.index('Mitentwickelt von Mira, der KI-Ente hinter Dog.'))
